@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 3 – Phaser: Sprites and Assets</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="has-sidebar">
+
+  <aside class="lesson-sidebar" aria-label="Phaser lesson list">
+    <h2>Phaser Lessons</h2>
+    <a class="" href="../index.html">Home<span>Course overview</span></a>
+    <a class="" href="../lesson1/index.html">Lesson 1<span>OO + creating a scene</span></a>
+    <a class="" href="../lesson2/index.html">Lesson 2<span>Movement types + gravity</span></a>
+    <a class="active" href="../lesson3/index.html">Lesson 3<span>Sprites and assets</span></a>
+  </aside>
+
+  <nav aria-label="Lesson navigation">
+    <button class="active" onclick="showSection('do-now', this)">Do Now</button>
+    <button onclick="showSection('objectives', this)">Objectives</button>
+    <button onclick="showSection('new-learning', this)">New Learning</button>
+    <button onclick="showSection('i-do', this)">I Do</button>
+    <button onclick="showSection('we-do', this)">We Do</button>
+    <button onclick="showSection('you-do', this)">You Do</button>
+    <button onclick="showSection('vocab', this)">Key Vocabulary</button>
+    <button onclick="showSection('exit', this)">Exit Ticket</button>
+    <div class="toolbar">
+      <button onclick="toggleAnswers()">Reveal Answers</button>
+      <button onclick="window.print()">Print</button>
+      <button onclick="toggleFullScreen()">Fullscreen</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="do-now" class="active">
+      <h1>Lesson 3 – Phaser: Sprites and Assets</h1>
+      <div class="mini-card">
+        Complete this silently in OneNote under the heading <strong>Lesson 3 – Do Now</strong>. Today we replace simple shapes with image sprites.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Yes / No</h3>
+          <p>A sprite is just another name for a variable.</p>
+          <div class="answer">No. A sprite is a game object that uses an image.</div>
+        </div>
+
+        <div class="card">
+          <h3>MCQ</h3>
+          <p>Which Phaser function loads images before the game starts?</p>
+          <p>A. <code>update()</code><br>B. <code>create()</code><br>C. <code>preload()</code><br>D. <code>sprite()</code></p>
+          <div class="answer">C. <code>preload()</code></div>
+        </div>
+
+        <div class="card">
+          <h3>Short Answer</h3>
+          <p>What is the difference between a shape and a sprite?</p>
+          <div class="answer">A shape is generated with code. A sprite uses an image file.</div>
+        </div>
+
+        <div class="card">
+          <h3>Challenge</h3>
+          <p>Why might a finished game use sprites instead of plain squares or circles?</p>
+          <div class="answer">Sprites make the game look more professional and help the player understand what each object represents.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>By the end, you will be able to:</h3>
+          <ul>
+            <li>Explain what a sprite is.</li>
+            <li>Explain the difference between shapes and sprites.</li>
+            <li>Use an <code>assets</code> folder.</li>
+            <li>Load an image using <code>preload()</code>.</li>
+            <li>Create a player sprite.</li>
+            <li>Explain where sprites can come from.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ten-lesson journey</h3>
+          <p>Lesson 3 improves the look of the game. We change the player from a shape into an image.</p>
+          <div class="lesson-map">
+            <div>1<br>Scene + OO</div>
+            <div>2<br>Movement</div>
+            <div class="current">3<br>Sprites</div>
+            <div>4<br>Collisions</div>
+            <div>5<br>Enemies</div>
+            <div>6<br>Score</div>
+            <div>7<br>Levels</div>
+            <div>8<br>Menus</div>
+            <div>9<br>Polish</div>
+            <div>10<br>Final Game</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-learning">
+      <h2>New Learning</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>What is a sprite?</h3>
+          <p>A <strong>sprite</strong> is an image used as a game object.</p>
+          <ul>
+            <li>Player character</li>
+            <li>Enemy</li>
+            <li>Coin or collectable</li>
+            <li>Background object</li>
+          </ul>
+          <div class="mini-card">
+            Key idea: the player is still an object. We are changing how it looks, not the idea that it can move and store data.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Shapes vs sprites</h3>
+          <table>
+            <tr><th>Shape</th><th>Sprite</th></tr>
+            <tr><td>Made using code</td><td>Uses an image file</td></tr>
+            <tr><td>Quick for testing</td><td>Looks more like a real game</td></tr>
+            <tr><td>No image file needed</td><td>Needs an asset file</td></tr>
+            <tr><td>Example: square or circle</td><td>Example: character or monster</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h3>Where can sprites come from?</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Teacher-provided sprites</h3>
+          <p>Your teacher may give you a ready-made PNG file, such as:</p>
+          <pre><code>assets/player.png</code></pre>
+        </div>
+        <div class="card">
+          <h3>2. Free game asset websites</h3>
+          <p>You can use free assets from sites such as Kenney, itch.io assets or OpenGameArt. Always check the licence rules.</p>
+        </div>
+        <div class="card">
+          <h3>3. Create your own</h3>
+          <p>You could draw pixel art using Piskel, Canva, Photoshop, Paint.NET or another image tool.</p>
+        </div>
+        <div class="card">
+          <h3>4. Keep it simple</h3>
+          <p>For today, use one image first. Animation and sprite sheets come later.</p>
+        </div>
+      </div>
+
+      <h3>Folder structure</h3>
+      <pre><code>lesson3/
+├── index.html
+├── style.css
+├── game.js
+└── assets/
+    └── player.png</code></pre>
+    </section>
+
+    <section id="i-do">
+      <h2>I Do</h2>
+      <div class="code-layout">
+        <div>
+          <pre><code>// Lesson 3: loading and using a sprite
+
+const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  parent: 'game-container',
+
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+
+  scene: {
+    preload: preload,
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function preload() {
+  this.load.image('player', 'assets/player.png');
+}
+
+function create() {
+  player = this.physics.add.sprite(400, 250, 'player');
+  player.setCollideWorldBounds(true);
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.setVelocityX(-200);
+  }
+  if (cursors.right.isDown) {
+    player.setVelocityX(200);
+  }
+  if (cursors.up.isDown) {
+    player.setVelocityY(-200);
+  }
+  if (cursors.down.isDown) {
+    player.setVelocityY(200);
+  }
+}</code></pre>
+        </div>
+
+        <div class="sticky-note">
+          <h3>Teacher walkthrough</h3>
+          <p><strong>Step 1:</strong> Add <code>preload</code> to the scene config.</p>
+          <p><strong>Step 2:</strong> Load the image before the game starts.</p>
+          <p><strong>Step 3:</strong> Create the player as a sprite instead of a shape.</p>
+          <p><strong>Step 4:</strong> Keep the movement code almost the same.</p>
+
+          <p><span class="think" tabindex="0">Let’s think...<span>Why do we use preload()? Because Phaser must load the image before it tries to display it.</span></span></p>
+          <p><span class="think" tabindex="0">Let’s think...<span>The word 'player' is an internal Phaser key. It points to the image file path assets/player.png.</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="we-do">
+      <h2>We Do</h2>
+      <div class="code-layout">
+        <div class="sticky-note">
+          <h3>Reference code</h3>
+          <pre><code>function preload() {
+  this.load.image('player', 'assets/player.png');
+}</code></pre>
+          <table>
+            <tr><th>Part</th><th>Meaning</th></tr>
+            <tr><td><code>'player'</code></td><td>Internal Phaser name/key</td></tr>
+            <tr><td><code>'assets/player.png'</code></td><td>File path to the image</td></tr>
+            <tr><td><code>preload()</code></td><td>Loads files before the game starts</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Task 1 – Add an assets folder</h3>
+            <p>Create a folder called:</p>
+            <pre><code>assets</code></pre>
+            <div class="answer">This is where game images and other resources will be stored.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 2 – Add the player image</h3>
+            <p>Save your image as:</p>
+            <pre><code>assets/player.png</code></pre>
+            <div class="answer">The file name must match the path used in the code.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 3 – Replace the shape</h3>
+            <p>Old shape code:</p>
+            <pre><code>player = this.add.circle(400, 250, 25, 0x00aa00);</code></pre>
+            <p>New sprite code:</p>
+            <pre><code>player = this.physics.add.sprite(400, 250, 'player');</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="you-do">
+      <h2>You Do – Build a Sprite Player</h2>
+      <div class="mini-card">
+        Your task is to replace the simple circle or square with a sprite image. Use GitHub Codespaces and run your game with Live Server.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Step 1 – Create the files and folder</h3>
+          <ol>
+            <li>Open your repository in Codespaces.</li>
+            <li>Create <code>index.html</code>.</li>
+            <li>Create <code>style.css</code>.</li>
+            <li>Create <code>game.js</code>.</li>
+            <li>Create a folder called <code>assets</code>.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Step 2 – Add your sprite</h3>
+          <ol>
+            <li>Choose or create a simple PNG image.</li>
+            <li>Name it <code>player.png</code>.</li>
+            <li>Put it inside the <code>assets</code> folder.</li>
+          </ol>
+          <p>Check the spelling carefully.</p>
+        </div>
+      </div>
+
+      <h3>Step 3 – index.html</h3>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Phaser Sprite Player&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Phaser Sprite Player&lt;/h1&gt;
+  &lt;div id="game-container"&gt;&lt;/div&gt;
+  &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>Step 4 – style.css</h3>
+      <pre><code>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: #2f6f4e;
+}
+
+#game-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}</code></pre>
+
+      <h3>Step 5 – game.js</h3>
+      <pre><code>const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  parent: 'game-container',
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+  scene: {
+    preload: preload,
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function preload() {
+  this.load.image('player', 'assets/player.png');
+}
+
+function create() {
+  player = this.physics.add.sprite(400, 250, 'player');
+  player.setCollideWorldBounds(true);
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.setVelocityX(-200);
+  }
+  if (cursors.right.isDown) {
+    player.setVelocityX(200);
+  }
+  if (cursors.up.isDown) {
+    player.setVelocityY(-200);
+  }
+  if (cursors.down.isDown) {
+    player.setVelocityY(200);
+  }
+}</code></pre>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Core challenges</h3>
+          <ol>
+            <li>Make the sprite move with the arrow keys.</li>
+            <li>Resize the sprite using <code>player.setScale(0.5);</code>.</li>
+            <li>Change the start position.</li>
+            <li>Screenshot your game and paste it into OneNote.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Challenge tasks</h3>
+          <ol>
+            <li>Create a second sprite as an enemy.</li>
+            <li>Add a background image.</li>
+            <li>Create your own pixel-art character.</li>
+            <li>Explain why sprites make games look more professional.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        Useful resize code: <code>player.setScale(0.5);</code> makes the sprite smaller. <code>player.setScale(2);</code> makes it bigger.
+      </div>
+    </section>
+
+    <section id="vocab">
+      <h2>Key Vocabulary</h2>
+      <table>
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>Sprite</td><td>A game object that uses an image.</td></tr>
+        <tr><td>Asset</td><td>A resource used in a game, such as an image or sound.</td></tr>
+        <tr><td><code>preload()</code></td><td>A function that loads files before the game starts.</td></tr>
+        <tr><td>PNG</td><td>A common image file type.</td></tr>
+        <tr><td>Scale</td><td>Changes the size of a sprite.</td></tr>
+        <tr><td>File path</td><td>The location of a file, such as <code>assets/player.png</code>.</td></tr>
+        <tr><td>Object</td><td>Something with data and behaviour.</td></tr>
+      </table>
+    </section>
+
+    <section id="exit">
+      <h2>Exit Ticket</h2>
+      <div class="grid">
+        <div class="card"><h3>1. What is a sprite?</h3><div class="answer">An image used as a game object.</div></div>
+        <div class="card"><h3>2. Which function loads images?</h3><div class="answer"><code>preload()</code></div></div>
+        <div class="card"><h3>3. Where should sprite files be stored?</h3><div class="answer">Inside the <code>assets</code> folder.</div></div>
+        <div class="card"><h3>4. Why is the player still an object after becoming a sprite?</h3><div class="answer">Because it still stores data and has behaviours such as movement and position.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

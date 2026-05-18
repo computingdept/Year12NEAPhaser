@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 2 – Phaser: Movement Types and Gravity</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="has-sidebar">
+
+  <aside class="lesson-sidebar" aria-label="Phaser lesson list">
+    <h2>Phaser Lessons</h2>
+    <a class="" href="../index.html">Home<span>Course overview</span></a>
+    <a class="" href="../lesson1/index.html">Lesson 1<span>OO + creating a scene</span></a>
+    <a class="active" href="../lesson2/index.html">Lesson 2<span>Movement types + gravity</span></a>
+    <a class="disabled" href="../lesson3/index.html">Lesson 3<span>Sprites and assets</span></a>
+  </aside>
+
+  <nav aria-label="Lesson navigation">
+    <button class="active" onclick="showSection('do-now', this)">Do Now</button>
+    <button onclick="showSection('objectives', this)">Objectives</button>
+    <button onclick="showSection('new-learning', this)">New Learning</button>
+    <button onclick="showSection('i-do', this)">I Do</button>
+    <button onclick="showSection('we-do', this)">We Do</button>
+    <button onclick="showSection('you-do', this)">You Do</button>
+    <button onclick="showSection('vocab', this)">Key Vocabulary</button>
+    <button onclick="showSection('exit', this)">Exit Ticket</button>
+    <div class="toolbar">
+      <button onclick="toggleAnswers()">Reveal Answers</button>
+      <button onclick="window.print()">Print</button>
+      <button onclick="toggleFullScreen()">Fullscreen</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="do-now" class="active">
+      <h1>Lesson 2 – Phaser: Movement Types and Gravity</h1>
+      <div class="mini-card">
+        Complete this silently in OneNote under the heading <strong>Lesson 2 – Do Now</strong>. Today we compare movement in different game views.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Yes / No</h3>
+          <p>In Phaser, <code>update()</code> runs again and again while the game is playing.</p>
+          <div class="answer">Yes. This is why it is useful for checking keyboard input.</div>
+        </div>
+
+        <div class="card">
+          <h3>MCQ</h3>
+          <p>Which config setting controls falling?</p>
+          <p>A. <code>width</code><br>B. <code>height</code><br>C. <code>gravity</code><br>D. <code>backgroundColor</code></p>
+          <div class="answer">C. <code>gravity</code></div>
+        </div>
+
+        <div class="card">
+          <h3>Short Answer</h3>
+          <p>What is a sprite?</p>
+          <div class="answer">A game object that uses an image. Today we still use a shape, but it could later become a sprite.</div>
+        </div>
+
+        <div class="card">
+          <h3>Challenge</h3>
+          <p>Why might a side-scroller need gravity but an overhead game usually does not?</p>
+          <div class="answer">A side-scroller often has jumping and falling. An overhead game is like looking down at a map, so the player moves up, down, left and right without falling.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>By the end, you will be able to:</h3>
+          <ul>
+            <li>Explain the difference between fixed-screen, overhead and side-scroller games.</li>
+            <li>Explain how the config object changes gravity.</li>
+            <li>Create a circle player instead of a square.</li>
+            <li>Move a player in four directions for an overhead game.</li>
+            <li>Describe how side-scroller movement is different.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ten-lesson journey</h3>
+          <p>Lesson 2 keeps the same simple player, but changes how the world behaves.</p>
+          <div class="lesson-map">
+            <div>1<br>Scene + OO</div>
+            <div class="current">2<br>Movement</div>
+            <div>3<br>Sprites</div>
+            <div>4<br>Collisions</div>
+            <div>5<br>Enemies</div>
+            <div>6<br>Score</div>
+            <div>7<br>Levels</div>
+            <div>8<br>Menus</div>
+            <div>9<br>Polish</div>
+            <div>10<br>Final Game</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-learning">
+      <h2>New Learning</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Three simple game views</h3>
+          <table>
+            <tr><th>View</th><th>Movement</th><th>Gravity?</th></tr>
+            <tr><td>Fixed screen</td><td>Up, down, left, right</td><td>Usually no</td></tr>
+            <tr><td>Overhead</td><td>Up, down, left, right</td><td>No</td></tr>
+            <tr><td>Side-scroller</td><td>Left, right, jump</td><td>Yes</td></tr>
+          </table>
+          <div class="mini-card">
+            Key idea: fixed-screen and overhead movement feel similar at first. Side-scroller movement feels different because gravity pulls the player down.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>The config object controls the world</h3>
+          <p>No gravity for fixed-screen or overhead movement:</p>
+          <pre><code>gravity: { y: 0 }</code></pre>
+          <p>Gravity for side-scroller movement:</p>
+          <pre><code>gravity: { y: 500 }</code></pre>
+          <div class="mini-card">
+            Think of <code>gravity</code> as the rule of the world. If gravity is on, the player falls.
+          </div>
+        </div>
+      </div>
+
+      <h3>The player can still be an object</h3>
+      <p>In Lesson 1 the player was a square. In Lesson 2 we use a circle.</p>
+      <pre><code>player = this.add.circle(400, 250, 25, 0x00aa00);</code></pre>
+      <table>
+        <tr><th>Value</th><th>Meaning</th></tr>
+        <tr><td><code>400</code></td><td>x position</td></tr>
+        <tr><td><code>250</code></td><td>y position</td></tr>
+        <tr><td><code>25</code></td><td>radius of the circle</td></tr>
+        <tr><td><code>0x00aa00</code></td><td>green colour</td></tr>
+      </table>
+    </section>
+
+    <section id="i-do">
+      <h2>I Do</h2>
+      <div class="code-layout">
+        <div>
+          <pre><code>// Lesson 2 starter code: overhead movement with a circle
+
+const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  parent: 'game-container',
+
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+
+  scene: {
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function create() {
+  player = this.add.circle(400, 250, 25, 0x00aa00);
+  this.physics.add.existing(player);
+  player.body.setCollideWorldBounds(true);
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.body.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.body.setVelocityX(-200);
+  }
+  if (cursors.right.isDown) {
+    player.body.setVelocityX(200);
+  }
+  if (cursors.up.isDown) {
+    player.body.setVelocityY(-200);
+  }
+  if (cursors.down.isDown) {
+    player.body.setVelocityY(200);
+  }
+}</code></pre>
+        </div>
+
+        <div class="sticky-note">
+          <h3>Teacher walkthrough</h3>
+          <p><strong>Step 1:</strong> Keep gravity off using <code>gravity: { y: 0 }</code>.</p>
+          <p><strong>Step 2:</strong> Change the player from a rectangle to a circle.</p>
+          <p><strong>Step 3:</strong> Keep four-direction movement: left, right, up and down.</p>
+          <p><strong>Step 4:</strong> Explain that this is suitable for fixed-screen or overhead movement.</p>
+
+          <p><span class="think" tabindex="0">Let’s think...<span>The player is still an object. We changed how it looks, not the idea that it stores data and can move.</span></span></p>
+          <p><span class="think" tabindex="0">Let’s think...<span>With gravity off, moving up is allowed because the game world is not pulling the player down.</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="we-do">
+      <h2>We Do</h2>
+      <div class="code-layout">
+        <div class="sticky-note">
+          <h3>Compare the movement</h3>
+          <table>
+            <tr><th>Overhead</th><th>Side-scroller</th></tr>
+            <tr><td>Gravity off</td><td>Gravity on</td></tr>
+            <tr><td>Move up with the up key</td><td>Jump with the up key</td></tr>
+            <tr><td>Good for maze/map games</td><td>Good for platform games</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Task 1 – Circle player</h3>
+            <p>Change the square from Lesson 1 into a circle:</p>
+            <pre><code>player = this.add.circle(400, 250, 25, 0x00aa00);</code></pre>
+            <div class="answer">The visual shape changes, but the player is still the player object.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 2 – Gravity off</h3>
+            <p>Check the config contains:</p>
+            <pre><code>gravity: { y: 0 }</code></pre>
+            <p>Why is this right for an overhead game?</p>
+            <div class="answer">Because the player should move up, down, left and right without falling.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 3 – Predict side-scroller behaviour</h3>
+            <p>What would happen if we changed the config to:</p>
+            <pre><code>gravity: { y: 500 }</code></pre>
+            <div class="answer">The player would fall down unless something stopped it.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="you-do">
+      <h2>You Do</h2>
+      <div class="mini-card">
+        You are going to build a simple overhead movement demo in GitHub Codespaces. Use three files: <strong>index.html</strong>, <strong>style.css</strong> and <strong>game.js</strong>.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Step 1 – Create your files</h3>
+          <ol>
+            <li>Open your GitHub repository.</li>
+            <li>Click <strong>Code</strong> then <strong>Codespaces</strong>.</li>
+            <li>Create a new Codespace.</li>
+            <li>Create three files: <code>index.html</code>, <code>style.css</code>, <code>game.js</code>.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Step 2 – index.html</h3>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Phaser Movement Demo&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Phaser Movement Demo&lt;/h1&gt;
+  &lt;div id="game-container"&gt;&lt;/div&gt;
+  &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Step 3 – style.css</h3>
+          <pre><code>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: #2f6f4e;
+}
+
+#game-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Step 4 – game.js</h3>
+          <pre><code>const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  parent: 'game-container',
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+  scene: {
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function create() {
+  player = this.add.circle(400, 250, 25, 0x00aa00);
+  this.physics.add.existing(player);
+  player.body.setCollideWorldBounds(true);
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.body.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.body.setVelocityX(-200);
+  }
+  if (cursors.right.isDown) {
+    player.body.setVelocityX(200);
+  }
+  if (cursors.up.isDown) {
+    player.body.setVelocityY(-200);
+  }
+  if (cursors.down.isDown) {
+    player.body.setVelocityY(200);
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 5 – Run your game</h3>
+        <ol>
+          <li>Right-click <code>index.html</code>.</li>
+          <li>Choose <strong>Open with Live Server</strong>.</li>
+          <li>Use the arrow keys to move the circle.</li>
+          <li>Screenshot your working game and paste it into OneNote.</li>
+        </ol>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Core challenges</h3>
+          <ol>
+            <li>Change the circle colour.</li>
+            <li>Make the circle larger.</li>
+            <li>Make the circle move faster.</li>
+            <li>Change the start position.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Stretch challenge</h3>
+          <p>Predict what will happen if you change:</p>
+          <pre><code>gravity: { y: 0 }</code></pre>
+          <p>to:</p>
+          <pre><code>gravity: { y: 500 }</code></pre>
+          <p>Then test it. Write one sentence explaining the difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vocab">
+      <h2>Key Vocabulary</h2>
+      <table>
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>Fixed screen</td><td>The whole game happens on one screen.</td></tr>
+        <tr><td>Overhead view</td><td>The game is viewed from above, like a map.</td></tr>
+        <tr><td>Side-scroller</td><td>The game is viewed from the side, usually with gravity and jumping.</td></tr>
+        <tr><td>Gravity</td><td>A force that pulls the player down.</td></tr>
+        <tr><td>Velocity X</td><td>Movement left or right.</td></tr>
+        <tr><td>Velocity Y</td><td>Movement up or down.</td></tr>
+        <tr><td>Circle</td><td>A shape created in code. It could later be replaced by a sprite image.</td></tr>
+      </table>
+    </section>
+
+    <section id="exit">
+      <h2>Exit Ticket</h2>
+      <div class="grid">
+        <div class="card"><h3>1. What does <code>gravity: { y: 0 }</code> mean?</h3><div class="answer">There is no downward gravity.</div></div>
+        <div class="card"><h3>2. Which type of game usually uses jumping?</h3><div class="answer">A side-scroller or platform game.</div></div>
+        <div class="card"><h3>3. Why is overhead movement good for a maze game?</h3><div class="answer">Because the player can move up, down, left and right around the map.</div></div>
+        <div class="card"><h3>4. What changed from Lesson 1?</h3><div class="answer">The player changed from a square to a circle, and we compared movement types.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

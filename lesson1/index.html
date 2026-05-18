@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 1 – Phaser: OO and Creating a Scene</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="has-sidebar">
+
+  <aside class="lesson-sidebar" aria-label="Phaser lesson list">
+    <h2>Phaser Lessons</h2>
+    <a class="" href="../index.html">Home<span>Course overview</span></a>
+    <a class="active" href="../lesson1/index.html">Lesson 1<span>OO + creating a scene</span></a>
+    <a class="" href="../lesson2/index.html">Lesson 2<span>Movement types + gravity</span></a>
+    <a class="disabled" href="../lesson3/index.html">Lesson 3<span>Sprites and assets</span></a>
+  </aside>
+
+  <nav aria-label="Lesson navigation">
+    <button class="active" onclick="showSection('do-now', this)">Do Now</button>
+    <button onclick="showSection('objectives', this)">Objectives</button>
+    <button onclick="showSection('new-learning', this)">New Learning</button>
+    <button onclick="showSection('i-do', this)">I Do</button>
+    <button onclick="showSection('we-do', this)">We Do</button>
+    <button onclick="showSection('you-do', this)">You Do</button>
+    <button onclick="showSection('vocab', this)">Key Vocabulary</button>
+    <button onclick="showSection('exit', this)">Exit Ticket</button>
+    <div class="toolbar">
+      <button onclick="toggleAnswers()">Reveal Answers</button>
+      <button onclick="window.print()">Print</button>
+      <button onclick="toggleFullScreen()">Fullscreen</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="do-now" class="active">
+      <h1>Lesson 1 – Phaser: OO and Creating a Scene</h1>
+      <div class="mini-card">
+        Complete this silently in OneNote under the heading <strong>Lesson 1 – Do Now</strong>. We will discuss answers after the timer.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Yes / No</h3>
+          <p>A game scene is always the same as the whole game.</p>
+          <div class="answer">No. A scene is one part of a game, such as a menu, level, or game over screen.</div>
+        </div>
+
+        <div class="card">
+          <h3>MCQ</h3>
+          <p>Which function runs continuously during the game?</p>
+          <p>A. <code>create()</code><br>B. <code>update()</code><br>C. <code>config()</code><br>D. <code>sprite()</code></p>
+          <div class="answer">B. <code>update()</code></div>
+        </div>
+
+        <div class="card">
+          <h3>Short Answer</h3>
+          <p>What does a variable do?</p>
+          <div class="answer">It stores data in memory.</div>
+        </div>
+
+        <div class="card">
+          <h3>Challenge</h3>
+          <p>Why might a game use objects rather than one long list of code?</p>
+          <div class="answer">Objects help organise code. Each object can store its own data and behaviour.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>By the end, you will be able to:</h3>
+          <ul>
+            <li>Explain what a Phaser scene is.</li>
+            <li>Describe the purpose of the configuration object.</li>
+            <li>Explain basic object-oriented programming.</li>
+            <li>Create a square player.</li>
+            <li>Move the player around a fixed screen.</li>
+            <li>Explain how a square could later become an image or sprite.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ten-lesson journey</h3>
+          <p>This is Lesson 1. We are building the foundation for a simple Phaser game.</p>
+          <div class="lesson-map">
+            <div class="current">1<br>Scene + OO</div>
+            <div>2<br>Sprites</div>
+            <div>3<br>Collisions</div>
+            <div>4<br>Collectables</div>
+            <div>5<br>Enemies</div>
+            <div>6<br>Score</div>
+            <div>7<br>Levels</div>
+            <div>8<br>Menus</div>
+            <div>9<br>Polish</div>
+            <div>10<br>Final Game</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-learning">
+      <h2>New Learning</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>What is a scene?</h3>
+          <p>A <strong>scene</strong> is one screen or part of a game.</p>
+          <ul>
+            <li>Menu screen</li>
+            <li>Level 1</li>
+            <li>Game over screen</li>
+          </ul>
+          <p>Today, our whole game is one fixed screen.</p>
+          <div class="game-box" aria-label="Fixed game screen diagram">
+            <div class="square-player"></div>
+          </div>
+          <p class="caption">The screen is the whole world for Lesson 1.</p>
+        </div>
+
+        <div class="card">
+          <h3>The configuration object</h3>
+          <p>The configuration object tells Phaser how to set up the game.</p>
+          <pre><code>const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+
+  scene: {
+    create: create,
+    update: update
+  }
+};</code></pre>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Part</th><th>Meaning</th></tr>
+        <tr><td><code>type: Phaser.AUTO</code></td><td>Phaser chooses the best way to draw the game.</td></tr>
+        <tr><td><code>width</code> and <code>height</code></td><td>Set the size of the game screen in pixels.</td></tr>
+        <tr><td><code>backgroundColor</code></td><td>Sets the colour behind the game.</td></tr>
+        <tr><td><code>physics</code></td><td>Turns on movement and collision features.</td></tr>
+        <tr><td><code>gravity: { y: 0 }</code></td><td>No gravity. This is useful for overhead or fixed-screen movement.</td></tr>
+        <tr><td><code>scene</code></td><td>Tells Phaser which functions to run.</td></tr>
+        <tr><td><code>create()</code></td><td>Runs once at the start.</td></tr>
+        <tr><td><code>update()</code></td><td>Runs again and again.</td></tr>
+      </table>
+
+      <div class="mini-card">
+        Restaurant analogy: the configuration object is like setting up the restaurant before opening. Size, layout, rules and staff routines are decided first.
+      </div>
+
+      <h3>Object-oriented programming</h3>
+      <p>OO programming organises code into <strong>objects</strong>. Objects have data and behaviour.</p>
+      <table>
+        <tr><th>Game object</th><th>Data it stores</th><th>Behaviour it can do</th></tr>
+        <tr><td>Player</td><td>x position, y position, speed, size, colour</td><td>move left, move right, move up, move down</td></tr>
+      </table>
+    </section>
+
+    <section id="i-do">
+      <h2>I Do</h2>
+      <div class="code-layout">
+        <div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Phaser Starter&lt;/title&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;script&gt;
+const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+  scene: {
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function create() {
+  player = this.add.rectangle(400, 250, 50, 50, 0x00aa00);
+  this.physics.add.existing(player);
+  player.body.setCollideWorldBounds(true);
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.body.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.body.setVelocityX(-200);
+  }
+
+  if (cursors.right.isDown) {
+    player.body.setVelocityX(200);
+  }
+
+  if (cursors.up.isDown) {
+    player.body.setVelocityY(-200);
+  }
+
+  if (cursors.down.isDown) {
+    player.body.setVelocityY(200);
+  }
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="sticky-note">
+          <h3>Teacher walkthrough</h3>
+          <p><strong>Step 1:</strong> The config object sets up the game.</p>
+          <p><strong>Step 2:</strong> <code>new Phaser.Game(config)</code> starts Phaser.</p>
+          <p><strong>Step 3:</strong> <code>create()</code> creates the player once.</p>
+          <p><strong>Step 4:</strong> <code>update()</code> checks the keyboard repeatedly.</p>
+
+          <p><span class="think" tabindex="0">Let’s think...<span>Why do we set velocity to 0 first? Because otherwise the player would keep sliding after the key is released.</span></span></p>
+          <p><span class="think" tabindex="0">Let’s think...<span>Why is the square an object? It stores data such as position and velocity, and it can be controlled independently.</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="we-do">
+      <h2>We Do</h2>
+      <div class="code-layout">
+        <div class="sticky-note">
+          <h3>Reference code</h3>
+          <pre><code>player = this.add.rectangle(
+  400, 250, 50, 50, 0x00aa00
+);</code></pre>
+          <table>
+            <tr><th>Value</th><th>Meaning</th></tr>
+            <tr><td><code>400</code></td><td>x position</td></tr>
+            <tr><td><code>250</code></td><td>y position</td></tr>
+            <tr><td><code>50</code></td><td>width</td></tr>
+            <tr><td><code>50</code></td><td>height</td></tr>
+            <tr><td><code>0x00aa00</code></td><td>green colour</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Task 1 – Change the colour</h3>
+            <p>Change the final value to:</p>
+            <pre><code>0xff0000</code></pre>
+            <p>What happens?</p>
+            <div class="answer">The square turns red.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 2 – Change the size</h3>
+            <p>Change <code>50, 50</code> to <code>100, 100</code>.</p>
+            <div class="answer">The square becomes larger.</div>
+          </div>
+
+          <div class="card">
+            <h3>Task 3 – Change the speed</h3>
+            <p>Change each <code>200</code> to <code>350</code>.</p>
+            <div class="answer">The player moves faster.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="you-do">
+      <h2>You Do – Build Your Own Moving Square Game</h2>
+
+      <div class="mini-card">
+        Your task is to create a working Phaser game in <strong>GitHub Codespaces</strong>. You will make three files: <code>index.html</code>, <code>style.css</code> and <code>game.js</code>.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Step 1 – Open Codespaces</h3>
+          <ol>
+            <li>Open your GitHub repository.</li>
+            <li>Click <strong>Code</strong>.</li>
+            <li>Click <strong>Codespaces</strong>.</li>
+            <li>Click <strong>Create codespace</strong>.</li>
+            <li>Wait for Visual Studio Code to open in the browser.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Step 2 – Create your files</h3>
+          <p>In the file explorer, create these three files:</p>
+          <pre><code>index.html
+style.css
+game.js</code></pre>
+          <p>Check the names carefully. Capital letters and spelling mistakes can stop the game working.</p>
+        </div>
+      </div>
+
+      <h3>Step 3 – Add the HTML</h3>
+      <p>Paste this into <code>index.html</code>. This file creates the web page and loads Phaser.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Phaser Moving Square&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+
+  &lt;script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;My First Phaser Game&lt;/h1&gt;
+  &lt;div id="game-container"&gt;&lt;/div&gt;
+
+  &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>Step 4 – Add the CSS</h3>
+      <p>Paste this into <code>style.css</code>. This makes the page look clearer.</p>
+      <pre><code>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: #2f6f4e;
+}
+
+#game-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}</code></pre>
+
+      <h3>Step 5 – Add the Phaser game code</h3>
+      <p>Paste this into <code>game.js</code>. This creates the scene, the square player and the movement controls.</p>
+      <pre><code>const config = {
+  type: Phaser.AUTO,
+  width: 800,
+  height: 500,
+  backgroundColor: '#eeeeee',
+  parent: 'game-container',
+
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+
+  scene: {
+    create: create,
+    update: update
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player;
+let cursors;
+
+function create() {
+  player = this.add.rectangle(400, 250, 50, 50, 0x00aa00);
+
+  this.physics.add.existing(player);
+
+  player.body.setCollideWorldBounds(true);
+
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+function update() {
+  player.body.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.body.setVelocityX(-200);
+  }
+
+  if (cursors.right.isDown) {
+    player.body.setVelocityX(200);
+  }
+
+  if (cursors.up.isDown) {
+    player.body.setVelocityY(-200);
+  }
+
+  if (cursors.down.isDown) {
+    player.body.setVelocityY(200);
+  }
+}</code></pre>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Step 6 – Run your game</h3>
+          <ol>
+            <li>Right-click <code>index.html</code>.</li>
+            <li>Choose <strong>Open with Live Server</strong>.</li>
+            <li>Use the arrow keys to move the square.</li>
+          </ol>
+          <p>If Live Server is missing, open Extensions, search <strong>Live Server</strong>, install it, then try again.</p>
+        </div>
+
+        <div class="card">
+          <h3>Step 7 – Save evidence</h3>
+          <ol>
+            <li>Take a screenshot of your game running.</li>
+            <li>Paste it into OneNote.</li>
+            <li>Write one sentence explaining what <code>update()</code> does.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>Now improve your game</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>Core tasks</h3>
+          <ol>
+            <li>Make the player start near the top-left of the screen.</li>
+            <li>Change the player to a blue square.</li>
+            <li>Make the player bigger.</li>
+            <li>Make the player move faster.</li>
+            <li>Screenshot your improved game and paste it into OneNote.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Challenge tasks</h3>
+          <ol>
+            <li>Create a second square as an obstacle.</li>
+            <li>Make the obstacle a different colour.</li>
+            <li>Explain why our player is an object.</li>
+            <li>Explain how the square could later become a sprite image.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        Helpful line: <code>player = this.add.rectangle(400, 250, 50, 50, 0x00aa00);</code>
+      </div>
+
+      <table>
+        <tr><th>Part</th><th>What it controls</th><th>Example change</th></tr>
+        <tr><td><code>400</code></td><td>x position</td><td><code>100</code> moves it left</td></tr>
+        <tr><td><code>250</code></td><td>y position</td><td><code>100</code> moves it up</td></tr>
+        <tr><td><code>50</code></td><td>width</td><td><code>80</code> makes it wider</td></tr>
+        <tr><td><code>50</code></td><td>height</td><td><code>80</code> makes it taller</td></tr>
+        <tr><td><code>0x00aa00</code></td><td>colour</td><td><code>0x0000ff</code> makes it blue</td></tr>
+      </table>
+
+      <div class="mini-card">
+        A square is useful for testing because it does not need an image file. Later, the same player idea can become a sprite using <code>this.physics.add.sprite(...)</code>.
+      </div>
+
+      <pre><code>player = this.physics.add.sprite(400, 250, 'player');</code></pre>
+    </section>
+
+    <section id="vocab">
+      <h2>Key Vocabulary</h2>
+      <table>
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>Scene</td><td>One screen or part of a game.</td></tr>
+        <tr><td>Configuration object</td><td>The setup instructions for the Phaser game.</td></tr>
+        <tr><td>Object</td><td>Something in a program that stores data and has behaviour.</td></tr>
+        <tr><td>Property</td><td>A value stored by an object, such as speed or position.</td></tr>
+        <tr><td>Method</td><td>An action or behaviour an object can perform.</td></tr>
+        <tr><td>Sprite</td><td>A game object that uses an image.</td></tr>
+        <tr><td>Physics</td><td>The system that controls movement and collisions.</td></tr>
+        <tr><td>Velocity</td><td>Speed in a direction.</td></tr>
+      </table>
+    </section>
+
+    <section id="exit">
+      <h2>Exit Ticket</h2>
+      <div class="grid">
+        <div class="card"><h3>1. What does the configuration object do?</h3><div class="answer">It sets up the game, including screen size, physics and scenes.</div></div>
+        <div class="card"><h3>2. Which function runs repeatedly?</h3><div class="answer"><code>update()</code></div></div>
+        <div class="card"><h3>3. Why is the player an object?</h3><div class="answer">It stores properties such as position and velocity, and has behaviours such as movement.</div></div>
+        <div class="card"><h3>4. What is the difference between a shape and a sprite?</h3><div class="answer">A shape is generated with code. A sprite uses an image file.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>
